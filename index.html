@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Lista Familiar de Compras</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="container">
+    <header>
+      <h1>🛒 Lista Familiar</h1>
+      <p>Comparte la misma lista para compras de supermercado y farmacia.</p>
+    </header>
+
+    <section class="panel" id="setupPanel">
+      <h2>Comenzar</h2>
+      <div class="setup-grid">
+        <button id="createListBtn">Crear nueva lista</button>
+        <form id="joinForm" class="join-form">
+          <input id="joinCodeInput" maxlength="12" placeholder="Código de lista (ej: AB12CD)" required />
+          <button type="submit">Unirme</button>
+        </form>
+      </div>
+      <small class="hint">Cuando crees una lista, compártela con tu familia usando el enlace.</small>
+    </section>
+
+    <section class="panel hidden" id="activeListPanel">
+      <div class="list-head">
+        <h2>Lista activa: <span id="activeCode"></span></h2>
+        <div class="actions-row">
+          <button id="copyLinkBtn" class="secondary">Copiar enlace</button>
+          <button id="changeListBtn" class="secondary">Cambiar lista</button>
+        </div>
+      </div>
+      <p class="hint" id="shareLink"></p>
+    </section>
+
+    <section class="panel hidden" id="formPanel">
+      <h2>Agregar artículo</h2>
+      <form id="itemForm">
+        <label>
+          Nombre del artículo
+          <input id="name" maxlength="120" placeholder="Ej: Leche descremada" required />
+        </label>
+
+        <div class="row">
+          <label>
+            Área
+            <select id="area" required>
+              <option value="Supermercado">Supermercado</option>
+              <option value="Farmacia">Farmacia</option>
+            </select>
+          </label>
+          <label>
+            Cantidad
+            <input id="quantity" type="number" min="1" value="1" required />
+          </label>
+        </div>
+
+        <div class="row">
+          <label>
+            Prioridad
+            <select id="priority">
+              <option value="Normal">Normal</option>
+              <option value="Alta">Alta</option>
+            </select>
+          </label>
+          <label>
+            Quién lo pidió (opcional)
+            <input id="requestedBy" maxlength="80" placeholder="Ej: Mamá" />
+          </label>
+        </div>
+
+        <label>
+          Nota (opcional)
+          <input id="notes" maxlength="180" placeholder="Marca, presentación, dosis, etc." />
+        </label>
+
+        <div class="actions-row">
+          <button type="submit">Agregar a la lista</button>
+          <button type="button" id="clearBoughtBtn" class="danger">Limpiar comprados</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="stats hidden" id="stats"></section>
+
+    <section class="panel hidden" id="itemsPanel">
+      <h2>Artículos</h2>
+      <div id="emptyState" class="empty">Todavía no hay artículos en esta lista.</div>
+      <div id="pendingList" class="list-block"></div>
+      <div id="boughtList" class="list-block"></div>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
