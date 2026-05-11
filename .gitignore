@@ -1,6 +1,5 @@
 node_modules/
 data.db
-finance.db
 .env
 .db-shm
 .db-wal

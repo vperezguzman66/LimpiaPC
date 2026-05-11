@@ -1,10 +1,10 @@
 {
-  "name": "control-finanzas",
+  "name": "lista-familiar-compras",
   "version": "1.0.0",
-  "description": "Aplicación web para controlar gastos, ingresos y suscripciones",
-  "main": "finance-server.js",
+  "description": "Aplicación web colaborativa para compras de supermercado y farmacia",
+  "main": "server.js",
   "scripts": {
-    "start": "node finance-server.js"
+    "start": "node server.js"
   },
   "dependencies": {
     "dotenv": "^16.4.7",
